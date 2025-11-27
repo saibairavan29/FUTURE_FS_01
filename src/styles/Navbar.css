@@ -1,0 +1,103 @@
+/* Navbar.css */
+
+/* Navbar container */
+.navbar {
+  position: fixed; /* Stays at top while scrolling */
+  top: 0;
+  width: 100%;
+  background-color: #1f1f1f;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  z-index: 1000;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  
+  /* Fade-in from top */
+  opacity: 0;
+  transform: translateY(-20px);
+  animation: navbarFadeIn 0.8s forwards;
+}
+
+/* Navbar animation */
+@keyframes navbarFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Logo */
+.navbar .logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+
+  /* Smooth hover scale effect */
+  transition: transform 0.3s, color 0.3s;
+}
+
+.navbar .logo:hover {
+  transform: scale(1.1);
+  color: #00c6ff;
+}
+
+/* Navigation links container */
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 25px;
+
+  /* Slide-in from right */
+  opacity: 0;
+  transform: translateX(20px);
+  animation: navLinksFadeIn 1s forwards;
+  animation-delay: 0.3s;
+}
+
+/* Nav link animation */
+@keyframes navLinksFadeIn {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Individual links */
+.nav-links li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.3s, transform 0.3s;
+}
+
+/* Hover effect: color + slight scale + underline animation */
+.nav-links li a:hover {
+  color: #00c6ff;
+  transform: scale(1.05);
+}
+
+.nav-links li a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -3px;
+  left: 0;
+  background-color: #00c6ff;
+  transition: width 0.3s ease;
+}
+
+.nav-links li a:hover::after {
+  width: 100%;
+}
+
+/* Responsive: adjust gap on smaller screens */
+@media (max-width: 768px) {
+  .nav-links {
+    flex-direction: column;
+    gap: 15px;
+  }
+}

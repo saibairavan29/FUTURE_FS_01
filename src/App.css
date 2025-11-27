@@ -1,0 +1,113 @@
+/* ===== Global Resets ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+  transition: all 0.3s ease; /* Smooth hover & transitions */
+}
+
+body {
+  background-color: #f7f7f7;
+  color: #222;
+  line-height: 1.6;
+  scroll-behavior: smooth; /* Smooth anchor scrolling */
+}
+
+/* ===== Keyframes ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ===== Fade-Up Utility Class ===== */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-up.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Optional stagger delays */
+.fade-up.delay-1 { transition-delay: 0.2s; }
+.fade-up.delay-2 { transition-delay: 0.4s; }
+.fade-up.delay-3 { transition-delay: 0.6s; }
+
+/* ===== Hero Section ===== */
+.hero-content {
+  opacity: 0;
+  animation: fadeInUp 1s forwards;
+  animation-delay: 0.2s;
+}
+
+/* ===== Cards ===== */
+.card, .about-card, .education-card, .courses-card, 
+.project-card, .contact-card {
+  background-color: #ffffff;
+  padding: 25px 30px;
+  margin-bottom: 30px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  text-align: left;
+  opacity: 0;
+  animation: fadeInUp 0.8s forwards;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover, .project-card:hover, .contact-card:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== Specific Card Animations ===== */
+.project-card { animation: fadeInLeft 0.8s forwards; }
+.contact-card { animation: fadeInRight 0.8s forwards; }
+
+/* ===== Skills Icons ===== */
+.skill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+  background-color: #f1f1f1;
+  padding: 10px 15px;
+  border-radius: 10px;
+  opacity: 0;
+  animation: fadeInUp 0.6s forwards;
+}
+
+.skill:hover {
+  transform: translateY(-3px);
+  background-color: #e6f0ff;
+}
+
+/* ===== Buttons ===== */
+.hero-btn, .contact-card button {
+  transition: transform 0.3s, background-color 0.3s;
+}
+
+.contact-card button:hover, .hero-btn:hover {
+  transform: scale(1.05);
+}
+
+/* ===== Success Message ===== */
+.success-msg {
+  margin-top: 15px;
+  color: green;
+  font-weight: bold;
+  animation: fadeInUp 0.5s forwards;
+}

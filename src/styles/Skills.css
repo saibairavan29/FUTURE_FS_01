@@ -1,0 +1,19 @@
+/* Skills.css */
+#skills h2 {
+  color: #007bff;
+}
+
+#skills ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  list-style-type: none;
+  padding: 0;
+}
+
+#skills ul li {
+  background-color: #e0e0e0;
+  padding: 10px 15px;
+  border-radius: 5px;
+  font-weight: 500;
+}

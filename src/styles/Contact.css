@@ -1,0 +1,88 @@
+#contact {
+  padding: 80px 20px;
+  max-width: 700px;
+  margin: auto;
+  text-align: center;
+}
+
+#contact h2 {
+  color: #007bff;
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+}
+
+/* Card style for contact */
+.contact-card {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  text-align: left;
+  opacity: 0;
+  animation: fadeIn 1s forwards;
+}
+
+/* Form styling */
+.contact-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-card input,
+.contact-card textarea {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  transition: all 0.3s;
+}
+
+.contact-card input:focus,
+.contact-card textarea:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 8px rgba(0,123,255,0.3);
+}
+
+.contact-card textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.contact-card button {
+  padding: 12px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.3s, background-color 0.3s;
+}
+
+.contact-card button:hover {
+  background-color: #0056b3;
+  transform: scale(1.05);
+}
+
+/* Success message */
+.success-msg {
+  margin-top: 15px;
+  color: green;
+  font-weight: bold;
+  animation: fadeIn 0.5s forwards;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  #contact {
+    padding: 50px 15px;
+  }
+}
